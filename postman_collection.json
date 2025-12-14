@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "LinkedIn Insights API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Page Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/pages/deepsolv",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pages", "deepsolv"]
+        }
+      }
+    },
+    {
+      "name": "List Pages with Filters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/pages?page=1&size=10&min_followers=1000&industry=Technology",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pages"],
+          "query": [
+            {"key": "page", "value": "1"},
+            {"key": "size", "value": "10"},
+            {"key": "min_followers", "value": "1000"},
+            {"key": "industry", "value": "Technology"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Page Posts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/pages/deepsolv/posts?limit=15",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pages", "deepsolv", "posts"],
+          "query": [{"key": "limit", "value": "15"}]
+        }
+      }
+    },
+    {
+      "name": "Get Page Employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/pages/deepsolv/employees",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pages", "deepsolv", "employees"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
